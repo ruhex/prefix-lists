@@ -1,12 +1,11 @@
 # RU IPv4 prefix list (summarized)
 # Источник: ruhex/prefix-lists + inetnum ∪ csv (origin-AS=RU verified)
-# Фильтры:
-#   1. Удалены 409 блоков: strict 3-source (delegated≠RU, inetnum=0%, origin-AS≠RU)
-#   2. Вычтены non-RU sub-allocations из RFC8805 geofeed (ip-as.com/geofeed.csv)
-#      — точечное удаление UA/KZ/UZ/IT/NL/MD/GB внутри смешанных блоков
-# 11,405 CIDR-блоков, 47,090,811 адресов (1.10% IPv4)
-# lossless: 47,090,811 адресов сохранено
-# Обновлено: 2026-07-09 23:22 UTC+03:00
+# Фильтры: strict 3-source removal + RFC8805 geofeed non-RU subtraction
+# Разбивка mixed-блоков: 91.108.0.0/18 (Telegram) -> RU sub-allocations
+#   убрано non-RU: 7,424 адресов (Telegram VG, eTelecom AG, not-routed)
+#   оставлено RU: 8,960 адресов (NEVACOM, TGS, WellTelecom, Severen, Sportmaster)
+# 11,412 CIDR-блоков, 47,083,387 адресов (1.10% IPv4)
+# Обновлено: 2026-07-09 23:40 UTC+03:00
 2.16.20.0/23
 2.16.53.0/24
 2.17.144.0/23
@@ -3067,7 +3066,14 @@
 91.107.64.0/21
 91.107.80.0/21
 91.107.96.0/19
-91.108.0.0/18
+91.108.0.0/22
+91.108.24.0/21
+91.108.32.0/22
+91.108.41.0/24
+91.108.42.0/23
+91.108.44.0/22
+91.108.48.0/21
+91.108.60.0/22
 91.108.168.0/21
 91.108.187.0/24
 91.108.240.0/23
