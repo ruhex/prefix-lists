@@ -7,6 +7,7 @@ Git-репозиторий с готовыми prefix-lists для различ�
 |---|---|
 | `ru_prefixes_summarized.txt` | Суммаризированные RU-префиксы (репо-версия) |
 | `ru_prefixes_rejected.txt` | Отклонённые RU-префиксы |
+| `ru_prefixes_he_2026-12-02.txt` | Дополнение из bgp.he.net country/RU: 43 CIDR, покрытие-диф с 2026-11-08 (сбор продолжается) |
 | `cloudflare-as13335-roa-v4.txt` | IPv4 ROA Cloudflare (AS13335) |
 | `cloudflare-official.txt` | Официальные префиксы Cloudflare |
 | `aws_prefixes.txt` | Префиксы AWS |
