@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "lists": [
+    {
+      "id": "ru",
+      "name": "Russia",
+      "description": "Russia IPv4 prefixes",
+      "type": "country",
+      "country": "RU",
+      "path": "lists/countries/ru.txt",
+      "excludePath": "rules/ru.exclude.txt",
+      "communityValue": 1643,
+      "deprecatedCommunities": ["65445:643"],
+      "source": {
+        "kind": "he-country",
+        "country": "RU"
+      }
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "description": "Cloudflare CDN (AS13335)",
+      "type": "cdn",
+      "path": "lists/services/cloudflare.txt",
+      "communityValue": 2001,
+      "deprecatedCommunities": ["65444:810"],
+      "source": {
+        "kind": "he-asn",
+        "asns": [13335]
+      }
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "description": "Amazon Web Services",
+      "type": "cloud",
+      "path": "lists/services/aws.txt",
+      "communityValue": 2002,
+      "deprecatedCommunities": ["65444:830"],
+      "source": {
+        "kind": "aws-ip-ranges",
+        "url": "https://ip-ranges.amazonaws.com/ip-ranges.json"
+      }
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "description": "Google LLC (AS15169)",
+      "type": "cloud",
+      "path": "lists/services/google.txt",
+      "communityValue": 2003,
+      "deprecatedCommunities": ["65444:780"],
+      "source": {
+        "kind": "he-asn",
+        "asns": [15169]
+      }
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "description": "Microsoft Corporation (AS8075)",
+      "type": "cloud",
+      "path": "lists/services/microsoft.txt",
+      "communityValue": 2004,
+      "deprecatedCommunities": ["65444:740"],
+      "source": {
+        "kind": "he-asn",
+        "asns": [8075]
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "description": "Apple Inc. (AS714)",
+      "type": "service",
+      "path": "lists/services/apple.txt",
+      "communityValue": 3001,
+      "deprecatedCommunities": ["65444:820"],
+      "source": {
+        "kind": "he-asn",
+        "asns": [714]
+      }
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "description": "Meta Platforms (AS32934)",
+      "type": "service",
+      "path": "lists/services/meta.txt",
+      "communityValue": 3002,
+      "deprecatedCommunities": ["65444:700"],
+      "source": {
+        "kind": "he-asn",
+        "asns": [32934]
+      }
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "description": "OpenAI official IPv4 prefixes",
+      "type": "service",
+      "path": "lists/services/openai.txt",
+      "communityValue": 3003,
+      "deprecatedCommunities": ["65444:760"],
+      "source": {
+        "kind": "openai-json",
+        "urls": [
+          "https://openai.com/chatgpt-user.json",
+          "https://openai.com/gptbot.json",
+          "https://openai.com/searchbot.json"
+        ]
+      }
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "description": "Telegram official aggregated prefixes",
+      "type": "service",
+      "path": "lists/services/telegram.txt",
+      "communityValue": 3004,
+      "deprecatedCommunities": ["65444:790"],
+      "source": {
+        "kind": "static"
+      }
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "description": "YouTube streaming prefixes",
+      "type": "service",
+      "path": "lists/services/youtube.txt",
+      "communityValue": 3005,
+      "deprecatedCommunities": ["65444:770"],
+      "source": {
+        "kind": "static"
+      }
+    }
+  ]
+}

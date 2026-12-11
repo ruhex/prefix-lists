@@ -1,0 +1,3 @@
+# Prefixes strictly excluded from lists/countries/ru.txt.
+# Verified by scripts/validate.py in CI and subtracted by he-prefixes on every update.
+91.108.0.0/18 # Telegram official block (served in lists/services/telegram.txt)
