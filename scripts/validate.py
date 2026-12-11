@@ -14,7 +14,15 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
 COUNTRY_RE = re.compile(r"^[A-Z]{2}$")
 COMMUNITY_RE = re.compile(r"^([0-9]{1,5}):([0-9]{1,5})$")
 ALLOWED_TYPES = {"country", "cdn", "cloud", "service"}
-ALLOWED_SOURCE_KINDS = {"he-country", "he-asn", "aws-ip-ranges", "openai-json", "static"}
+ALLOWED_SOURCE_KINDS = {
+    "he-country",
+    "he-asn",
+    "aws-ip-ranges",
+    "openai-json",
+    "google-services-json",
+    "google-cloud-json",
+    "static",
+}
 RESERVED_COMMUNITY_VALUES = {100, 200, *range(500, 600)}
 
 

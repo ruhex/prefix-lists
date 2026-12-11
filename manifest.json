@@ -45,14 +45,15 @@
     {
       "id": "google",
       "name": "Google",
-      "description": "Google LLC (AS15169)",
-      "type": "cloud",
+      "description": "Google services (official goog.json minus Google Cloud)",
+      "type": "service",
       "path": "lists/services/google.txt",
       "communityValue": 2003,
       "deprecatedCommunities": ["65444:780"],
       "source": {
-        "kind": "he-asn",
-        "asns": [15169]
+        "kind": "google-services-json",
+        "googUrl": "https://www.gstatic.com/ipranges/goog.json",
+        "cloudUrl": "https://www.gstatic.com/ipranges/cloud.json"
       }
     },
     {
@@ -66,6 +67,18 @@
       "source": {
         "kind": "he-asn",
         "asns": [8075]
+      }
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud",
+      "description": "Google Cloud Platform (official cloud.json)",
+      "type": "cloud",
+      "path": "lists/services/gcp.txt",
+      "communityValue": 2005,
+      "source": {
+        "kind": "google-cloud-json",
+        "url": "https://www.gstatic.com/ipranges/cloud.json"
       }
     },
     {
@@ -126,13 +139,15 @@
     {
       "id": "youtube",
       "name": "YouTube",
-      "description": "YouTube streaming prefixes",
+      "description": "YouTube & Google edge prefixes (official goog.json minus Google Cloud)",
       "type": "service",
       "path": "lists/services/youtube.txt",
       "communityValue": 3005,
       "deprecatedCommunities": ["65444:770"],
       "source": {
-        "kind": "static"
+        "kind": "google-services-json",
+        "googUrl": "https://www.gstatic.com/ipranges/goog.json",
+        "cloudUrl": "https://www.gstatic.com/ipranges/cloud.json"
       }
     }
   ]
