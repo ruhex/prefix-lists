@@ -1,0 +1,6 @@
+# Telegram official aggregated prefixes
+# Prefixes: 4 (IPv4: 4, IPv6: 0)
+91.105.192.0/23
+91.108.0.0/18
+149.154.0.0/16
+185.76.151.0/24

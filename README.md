@@ -1,26 +1,31 @@
 # prefix-lists
 
-Git-репозиторий с готовыми prefix-lists для различных сервисов и стран. Remote: `git@github.com:ruhex/prefix-lists.git`.
+Curated, versioned CIDR prefix catalog for [BGPLite](https://github.com/ruhex/BGPLite) (`bgp.vhex.dev`).
 
-## Содержимое
-| Файл | Описание |
-|---|---|
-| `ru_prefixes_summarized.txt` | Суммаризированные RU-префиксы (репо-версия) |
-| `ru_prefixes_rejected.txt` | Отклонённые RU-префиксы |
-| `ru_prefixes_he_2026-12-02.txt` | Дополнение из bgp.he.net country/RU: 43 CIDR, покрытие-диф с 2026-11-08 (сбор продолжается) |
-| `cloudflare-as13335-roa-v4.txt` | IPv4 ROA Cloudflare (AS13335) |
-| `cloudflare-official.txt` | Официальные префиксы Cloudflare |
-| `aws_prefixes.txt` | Префиксы AWS |
-| `microsoft_prefixes.txt` | Префиксы Microsoft |
-| `openai_prefixes.txt` | Префиксы OpenAI |
-| `youtube_prefixes.txt` | Префиксы YouTube |
-| `google_prefixes.txt` | Полный список анонсов Google (AS15169), bgp.he.net, 2026-11-22 |
-| `google_prefixes_summarized.txt` | Суммаризированные префиксы Google (AS15169), 76 суперсетей |
+## Structure
 
-## Git
-- Remote: `git@github.com:ruhex/prefix-lists.git`
-- Последний коммит: `c2a0bcb split 91.108.0.0/18 (Telegram block) into RU sub-allocations`
+- `manifest.json` — single machine-readable catalog consumed by BGPLite (`PrefixCatalogs`) and updated by `he-prefixes`.
+- `lists/countries/*.txt` — country prefix lists.
+- `lists/services/*.txt` — cloud, CDN, and service prefix lists.
+- `rules/*.exclude.txt` — mandatory exclusion blocks verified in CI (e.g. `91.108.0.0/18` excluded from `lists/countries/ru.txt`).
+- `archive/` — historical dated snapshots and raw intermediate dumps (not part of `manifest.json`).
+- `scripts/validate.py` — CI validator checking manifest schema, relative paths, canonical CIDRs, community uniqueness, and exclusion rules.
 
-## Связанные проекты
-- `../prefix-lists-generated/` — сгенерированные из этого репо артефакты (`ru_routes.rsc`, альтернативный `ru_prefixes_summarized.txt`)
-- `../cidr/`, `../routing/` — данные и скрипты построения
+## Community scheme
+
+Each list defines a server-independent `communityValue` combined by BGPLite with `<Bgp.Asn>:<communityValue>`:
+
+| Range | Category | Examples |
+|---|---|---|
+| `100`, `200`, `500–599` | Reserved by BGPLite | custom prefixes, custom ASNs, user URL sources |
+| `1000 + ISO-3166` | Countries (`country`) | `ru` → `1643` |
+| `2001–2999` | Clouds & CDNs (`cdn`, `cloud`) | `cloudflare` → `2001`, `aws` → `2002`, `google` → `2003`, `microsoft` → `2004` |
+| `3001–3999` | Services (`service`) | `apple` → `3001`, `meta` → `3002`, `openai` → `3003`, `telegram` → `3004`, `youtube` → `3005` |
+
+Legacy production communities are carried in `deprecatedCommunities` during peer migration.
+
+## Validation
+
+```bash
+python3 scripts/validate.py
+```
